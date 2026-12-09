@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random User</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <!-- my file -->
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+</head>
+
+<body class="prompt-regular" data-bs-theme="dark">
+
+    <nav class="navbar navbar-expand fg-2">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Random User</a>
+            <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
+                <div class="drawer-body">
+                    <div class="nav navbar-nav">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                        <a class="nav-link" href="#">User Photos</a>
+                    </div>
+                </div>
+            </dialog>
+        </div>
+    </nav>
+
+    <h1 class="titolo">Random User Generator</h1>
+
+    <div class="WrapperCard">
+        <div class="freccetta freccetta-sinistra">
+            <i class="bi bi-caret-left-fill"></i>
+        </div>
+        <div class="freccetta freccetta-destra">
+            <i class="bi bi-caret-right-fill"></i>
+        </div>
+
+        <!-- MODELLO CARD A DOPPIA FACCIA (Fronte Utente + Retro SSD) -->
+        <div class="box prompt-regular">
+            <div class="card-inner">
+
+                <!-- FRONTE: Card Utente -->
+                <div class="card-face card-front">
+                    <div class="carta-destra colorFemale">
+                        <div class="divGender">
+                            <i class="bi bi-gender-male d-none"></i>
+                            <i class="bi bi-gender-female"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="foto"></div>
+                        <div class="nome prompt-bold">... <br></div>
+                        <div>
+                            <div class="row">
+                                <div class="col" style="flex: 1">
+                                    <div class="info">
+                                        <div class="eta prompt-bold-italic">...</div>
+                                        <div class="lineaVerticale"></div>
+                                        <div class="numero">...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="box-footer prompt-regular-italic">
+                            <span class="SiglaNazione prompt-black-italic">//</span>
+                            <span class="Citta">...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RETRO: Scheda SSD -->
+                <div class="card-face card-back box-ssd">
+                    <div class="carta-destra colorFemale"></div>
+
+                    <div class="ssd-chips">
+                        <div class="ssd-chip controller">
+                            <span class="SiglaNazione prompt-black-italic">//</span>
+                        </div>
+                        <div class="ssd-chip nand">
+                            <span class="seed prompt-medium">...</span>
+                        </div>
+                    </div>
+
+                    <div class="box-footer">
+                        <div class="ssd-pins">
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin-gap"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                            <div class="pin"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion a-input">
+        <details class="accordion-item" name="accordionInput" open>
+            <summary class="accordion-header">
+                Impostazioni di generazione
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none"
+                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m2 5 6 6 6-6" />
+                </svg>
+            </summary>
+            <div class="accordion-body">
+                <div class="row align-items-start">
+
+                    <div class="col blocco-input">
+                        <div class="blocco-titolo">
+                            <label for="txtNumber">Persone da generare</label>
+                            <input type="text" id="txtNumber" class="form-control">
+                        </div>
+                        <div class="blocco-controllo">
+                            <input type="range" min="1" max="50" step="1" id="slider" class="custom-slider">
+                        </div>
+                    </div>
+
+                    <div class="col blocco-input">
+                        <div class="blocco-titolo">
+                            <span>Genere</span>
+                        </div>
+                        <div class="blocco-controllo">
+                            <div class="btn-group" role="group">
+                                <button type="button" gender="male" class="btn-solid theme-primary">Uomini</button>
+                                <button type="button" gender="" class="btn-solid theme-primary active"
+                                    id="btnGenderOff">Tutti</button>
+                                <button type="button" gender="female" class="btn-solid theme-primary">Donne</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row align-items-center" style="margin-top: 10px;">
+                    <div class="col blocco-input">
+                        <div class="blocco-titolo">
+                            <span>Seed</span>
+                        </div>
+                        <div class="blocco-controllo">
+                            <input type="text" class="form-control" style="width: 100%;" id="txtSeed">
+                        </div>
+                    </div>
+                    <div class="col blocco-input">
+                        <div class="blocco-titolo">
+                            <span><label for="lstNazione">Nazione</label></span>
+                        </div>
+                        <div class="blocco-controllo">
+                            <div class="box-tendina">
+                                <details id="dropNazione" class="tendina-multi">
+                                    <summary class="form-control tendina-multi-summary">
+                                        <span id="lblNazione">Tutte</span>
+                                    </summary>
+                                    <div class="tendina-pannello">
+                                        <label><input type="checkbox" value="ir"> Iran</label>
+                                        <label><input type="checkbox" value="fi"> Finlandia</label>
+                                        <label><input type="checkbox" value="fr"> Francia</label>
+                                        <label><input type="checkbox" value="nz"> Nuova Zelanda</label>
+                                        <label><input type="checkbox" value="ch"> Svizzera</label>
+                                        <label><input type="checkbox" value="es"> Spagna</label>
+                                    </div>
+                                </details>
+                                <i class="bi bi-caret-down-fill" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col" style="flex:1"></div>
+                    <div class="col text-end" style="margin-top: 20px; flex:2;">
+                        <button type="button" class="btn-solid" id="btnGenera"
+                            style="width: 100%; background-color: var(--bs-secondary); ">Genera</button>
+                    </div>
+                    <div class="col" style="flex:1"></div>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <div class="accordion listaGenerata">
+        <details class="accordion-item" name="accordionExample" open>
+            <summary class="accordion-header">
+                Elenco Persone
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none"
+                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m2 5 6 6 6-6" />
+                </svg>
+            </summary>
+            <div class="accordion-body">
+
+                <div class="accordion">
+                    <details class="accordion-item" name="accordionExample" open>
+                        <summary class="accordion-header">
+                            Elenco Persone
+                            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+                                fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m2 5 6 6 6-6" />
+                            </svg>
+                        </summary>
+                        <div class="accordion-body">
+
+
+
+
+                        </div>
+                    </details>
+                </div>
+
+
+            </div>
+        </details>
+    </div>
+
+    <div id="toasts">
+        <div id="toastMax" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex justify-content-between">
+                <div class="toast-body">
+                    Puoi generare massimo 50 Persone
+                </div>
+                <button type="button" class="btn-close me-3 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+
+        <div id="toastSeed" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex justify-content-between">
+                <div class="toast-body">
+                    Se il seed viene inserito non avvengono filtri
+                </div>
+                <button type="button" class="btn-close me-3 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+
+        <div id="toastGenerazione" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex justify-content-between">
+                <div class="toast-body">
+                    Errore nella generazione
+                </div>
+                <button type="button" class="btn-close me-3 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
