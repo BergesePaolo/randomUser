@@ -32,11 +32,21 @@ a:hover {
 /* ACCORDION*/
 .accordion{
     max-width: 600px;
-    overflow: visible;
     margin: 0 auto;
 }
 .a-input{
+    overflow: visible;
     margin: 20px auto;
+}
+
+.person-accordion .accordion-header{ 
+    background-color: var(--bs-dark);
+    border-radius:0px;
+}
+
+.row-intestazione{
+    font-size: 0.7rem;
+    color: gray
 }
 
 .listaGenerata .accordion-body{

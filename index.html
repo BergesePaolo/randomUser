@@ -28,16 +28,8 @@
 <body class="prompt-regular" data-bs-theme="dark">
 
     <nav class="navbar navbar-expand fg-2">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Random User</a>
-            <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
-                <div class="drawer-body">
-                    <div class="nav navbar-nav">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
-                        <a class="nav-link" href="#">User Photos</a>
-                    </div>
-                </div>
-            </dialog>
+        <div class="container-fluid" >
+            <a class="navbar-brand" style="margin: 0 auto;" href="#">Random User</a>
         </div>
     </nav>
 
@@ -218,20 +210,63 @@
             </summary>
             <div class="accordion-body">
 
-                <div class="accordion">
-                    <details class="accordion-item" name="accordionExample" open>
-                        <summary class="accordion-header">
-                            Elenco Persone
+                <div class="accordion person-accordion">
+                    <details class="accordion-item" name="accordionPerson" open>
+                        <summary class="accordion-header"
+                            style="font-size: 1.5rem; padding: 5px 20px; border-radius: none;">
+                            <div class="img immagine-persona"
+                                style="width: 50px; height: 50px; background-color: blueviolet; background-size: cover; background-position: center; margin-right: 10px; border-radius: 50%;">
+
+                            </div>
+                            <span class="nome-persona">Nome persona</span>
                             <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
                                 fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m2 5 6 6 6-6" />
                             </svg>
                         </summary>
-                        <div class="accordion-body">
+                        <div class="accordion-body " style="padding: 20px;">
+                            <div class="row" style="padding: 5px;">
+                                <div class="col">
+                                    <div class="row row-intestazione">Nome Cognome:</div>
+                                    <div class="row" data-campo="nome">Valore</div>
+                                </div>
+                                <div class="col">
+                                    <div class="row row-intestazione">Compleanno:</div>
+                                    <div class="row" data-campo="compleanno">Valore</div>
+                                </div>
+                            </div>
+                            <div class="row" style="padding: 5px;">
+                                <div class="col">
+                                    <div class="row row-intestazione">Stato:</div>
+                                    <div class="row" data-campo="stato">Valore</div>
+                                </div>
+                                <div class="col">
+                                    <div class="row row-intestazione">Citta:</div>
+                                    <div class="row" data-campo="citta">Valore</div>
+                                </div>
+                            </div>
+                            <div class="row" style="padding: 5px;">
+                                <div class="col">
+                                    <div class="row row-intestazione">Street:</div>
+                                    <div class="row" data-campo="street">Valore</div>
+                                </div>
+                                <div class="col">
+                                    <div class="row row-intestazione">Telefono:</div>
+                                    <div class="row" data-campo="telefono">Valore</div>
+                                </div>
 
+                            </div>
+                            <div class="row" style="padding: 5px;">
+                                <div class="col">
+                                    <div class="row row-intestazione">Mail:</div>
+                                    <div class="row" data-campo="mail">Valore</div>
+                                </div>
+                                <div class="col">
+                                    <div class="row row-intestazione">Password:</div>
+                                    <div class="row" data-campo="password">Valore</div>
+                                </div>
 
-
-
+                            </div>
                         </div>
                     </details>
                 </div>
@@ -269,6 +304,12 @@
             </div>
         </div>
     </div>
+       <nav class="navbar navbar-expand fg-2" style="margin-top: 20px;">
+        <div class="container-fluid" style="color: grey;">
+            <div style="margin: 0 auto">copyright 2026 <a style="color: grey;" href="https://bergesepaolo.github.io/portfolio"  target="_blank">Bergese Paolo</a></div>
+        </div>
+    </nav>
+
 </body>
 
 </html>

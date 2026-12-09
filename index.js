@@ -20,6 +20,9 @@ const frecciaSinistra = document.querySelector(".freccetta-sinistra")
 const frecciaDestra = document.querySelector(".freccetta-destra")
 const modelloCard = wrapperCard.querySelector(".box")
 
+const elencoPersone = document.querySelector(".person-accordion")
+const modelloPersona = elencoPersone.querySelector(".accordion-item")
+
 //#endregion
 
 //#region Costanti e stato
@@ -39,6 +42,7 @@ const POS_X = [0, 0.90, 1.12, 1.28, 1.42]
 const desktop = matchMedia("(min-width: 900px)")
 
 let cards = [modelloCard]
+let schede = [modelloPersona] // un <details> per ogni card, stesso indice
 let indice = 0
 
 //#endregion
@@ -156,11 +160,15 @@ async function generaRandom() {
 
 function creaCard({ results, info }) {
     cards.forEach(card => card.remove())
+    schede.forEach(scheda => scheda.remove())
     cards = results.map(user => creaSingolaCard(user, info.seed))
+    schede = results.map(user => creaSchedaPersona(user))
     indice = 0
     // posizionate PRIMA dell'append: così non partono da uno stato "non posizionato" con transizione
     posizionaCard()
     wrapperCard.append(...cards)
+    elencoPersone.append(...schede)
+    aggiornaScheda()
     aggiornaFrecce()
     adattaTutteLeCitta()
 }
@@ -193,8 +201,37 @@ function creaSingolaCard(user, seed) {
     return card
 }
 
+// Sezione dell'accordion "Elenco Persone": immagine piccola + nome nel titolo, dati nel corpo
+function creaSchedaPersona(user) {
+    const scheda = modelloPersona.cloneNode(true)
+    const nome = `${user.name.first} ${user.name.last}`
+
+    const campi = {
+        nome,
+        // timeZone UTC: evita che la data slitti di un giorno col fuso orario locale
+        compleanno: new Date(user.dob.date).toLocaleDateString("it-IT", { timeZone: "UTC" }),
+        stato: user.location.country,
+        citta: user.location.city,
+        street: `${user.location.street.name} ${user.location.street.number}`,
+        telefono: user.phone,
+        mail: user.email,
+        password: user.login.password
+    }
+
+    scheda.querySelectorAll("[data-campo]").forEach(el => {
+        el.textContent = campi[el.dataset.campo]
+    })
+
+    scheda.querySelector(".nome-persona").textContent = nome
+    scheda.querySelector(".immagine-persona").style.backgroundImage = `url("${user.picture.medium}")`
+    scheda.open = false
+
+    return scheda
+}
+
 // Rimpicciolisce il nome della città finché sta nel footer.
 // Legge tutte le misure in un colpo solo e poi scrive: un solo reflow per tutte le card.
+document.fonts.ready.then(adattaTutteLeCitta)
 function adattaTutteLeCitta() {
     const citta = cards.map(card => card.querySelector(".Citta"))
     citta.forEach(c => c.style.fontSize = "")
@@ -217,12 +254,11 @@ function adattaTutteLeCitta() {
     })
 }
 
-let rafResize
-window.addEventListener("resize", () => {
-    cancelAnimationFrame(rafResize)
-    rafResize = requestAnimationFrame(adattaTutteLeCitta)
-})
-document.fonts.ready.then(adattaTutteLeCitta)
+// let rafResize
+// window.addEventListener("resize", () => {
+//     cancelAnimationFrame(rafResize)
+//     rafResize = requestAnimationFrame(adattaTutteLeCitta)
+// })
 
 //#endregion
 
@@ -249,8 +285,14 @@ function posizionaCard() {
     })
 }
 
+// Apre l'accordion della persona mostrata nel carosello e chiude le altre
+function aggiornaScheda() {
+    schede.forEach((scheda, i) => scheda.open = i === indice)
+}
+
 function mostraCard(direzione = 0) {
     posizionaCard()
+    aggiornaScheda()
 
     if (direzione && !desktop.matches) {
         cards[indice].animate(
