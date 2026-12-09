@@ -37,6 +37,13 @@ a:hover {
 .a-input{
     overflow: visible;
     margin: 20px auto;
+    position: relative;
+    z-index: 2;
+}
+
+.listaGenerata {
+    position: relative;
+    z-index: 1;
 }
 
 .person-accordion .accordion-header{ 
