@@ -342,4 +342,5 @@ wrapperCard.addEventListener("click", e => {
 frecciaSinistra.addEventListener("click", () => scorri(-1))
 frecciaDestra.addEventListener("click", () => scorri(1))
 
+
 //#endregion
