@@ -204,6 +204,8 @@ function creaSingolaCard(user, seed) {
 // Sezione dell'accordion "Elenco Persone": immagine piccola + nome nel titolo, dati nel corpo
 function creaSchedaPersona(user) {
     const scheda = modelloPersona.cloneNode(true)
+    // senza "name" i <details> non formano un gruppo esclusivo: più sezioni possono restare aperte
+    scheda.removeAttribute("name")
     const nome = `${user.name.first} ${user.name.last}`
 
     const campi = {
@@ -285,9 +287,10 @@ function posizionaCard() {
     })
 }
 
-// Apre l'accordion della persona mostrata nel carosello e chiude le altre
+// Apre la sezione della persona mostrata nel carosello, senza toccare le altre:
+// quelle aperte o chiuse a mano restano come sono
 function aggiornaScheda() {
-    schede.forEach((scheda, i) => scheda.open = i === indice)
+    schede[indice].open = true
 }
 
 function mostraCard(direzione = 0) {
