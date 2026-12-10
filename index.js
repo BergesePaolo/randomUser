@@ -290,6 +290,11 @@ function posizionaCard() {
 // Apre la sezione della persona mostrata nel carosello, senza toccare le altre:
 // quelle aperte o chiuse a mano restano come sono
 function aggiornaScheda() {
+    schede.forEach(el=>{
+        el.open=false
+    })
+
+    
     schede[indice].open = true
 }
 
